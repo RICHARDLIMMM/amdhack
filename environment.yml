@@ -1,0 +1,30 @@
+name: alphastream-omni
+channels:
+  - pytorch
+  - conda-forge
+  - defaults
+
+dependencies:
+  - python=3.11
+  - pip
+  - ffmpeg          # needed by audio_extractor.py (video -> audio)
+
+  # PyTorch -- CPU build by default. On the AMD Developer Cloud GPU,
+  # replace this with the ROCm-specific torch build per their setup
+  # docs (pip install instructions differ from this conda line) --
+  # check the "Getting Started Guide" link from the hackathon's
+  # Technology & Access page for the exact ROCm install command.
+  - pytorch
+  - torchaudio
+
+  - pip:
+      - openai-whisper       # transcribe.py
+      - librosa              # prosody.py
+      - transformers         # sentiment.py (FinBERT)
+      - openai               # reasoning.py / reasoning_chat.py (Fireworks uses OpenAI-compatible API)
+      - fastapi              # backend/api.py
+      - uvicorn               # backend/api.py server
+      - scikit-learn          # backend/rag_index.py (TF-IDF search)
+      - pydantic              # backend/api.py request/response models
+      - yt-dlp                 # downloading earnings call videos
+      - python-dotenv          # loading FIREWORKS_API_KEY from a .env file instead of hardcoding it

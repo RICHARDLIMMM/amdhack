@@ -1,0 +1,10 @@
+{
+  "call_id": "PLTR_Q2_2026",
+  "company": "Palantir Technologies",
+  "call_date": "2026-08-05",
+  "segments": [
+    {"start": 15, "text": "Welcome to our Q2 2026 earnings call.", "text_sentiment": "neutral", "signal": "HOLD_NEUTRAL", "confidence": "LIKELY"},
+    {"start": 842.3, "text": "We are withdrawing our full-year guidance amid ongoing restructuring.", "text_sentiment": "negative", "signal": "SELL_LEANING", "confidence": "CONFIRMED", "reasoning": {"explanation": "Guidance withdrawal signals significant uncertainty."}},
+    {"start": 1297, "text": "Restructuring costs weighed heavily on margins this quarter.", "text_sentiment": "negative", "signal": "SELL_LEANING", "confidence": "CONFIRMED", "reasoning": {"explanation": "Explicit mention of margin pressure from restructuring."}}
+  ]
+}

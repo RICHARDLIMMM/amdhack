@@ -1,0 +1,17 @@
+# Alternative to environment.yml, if you'd rather use a plain venv instead of conda.
+# Note: on the AMD Developer Cloud GPU, install the ROCm-specific torch build
+# per their docs BEFORE running this file, since the default `torch` package
+# here is the standard CPU/CUDA build, not ROCm.
+
+torch
+torchaudio
+openai-whisper
+librosa
+transformers
+openai
+fastapi
+uvicorn
+scikit-learn
+pydantic
+yt-dlp
+python-dotenv

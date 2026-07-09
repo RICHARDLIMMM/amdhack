@@ -1,0 +1,12 @@
+{
+  version: 2,
+  mediaFileName: 'YTDown.com_YouTube_Palantir-Technologies-Q1-2026-Earnings-W_Media_1Aghjshi3U8_001_1080p(1).mp4',
+  cutSegments: [
+    {
+      start: 0,
+      end: 256.105212,
+      name: '',
+      selected: true,
+    },
+  ],
+}

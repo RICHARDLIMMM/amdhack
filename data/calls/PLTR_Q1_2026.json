@@ -1,0 +1,10 @@
+{
+  "call_id": "PLTR_Q1_2026",
+  "company": "Palantir Technologies",
+  "call_date": "2026-05-05",
+  "segments": [
+    {"start": 10, "text": "Good afternoon and welcome to our Q1 2026 earnings call.", "text_sentiment": "neutral", "signal": "HOLD_NEUTRAL", "confidence": "LIKELY"},
+    {"start": 124.5, "text": "We're pleased to report revenue of $2.1 billion, up 39% year over year, ahead of guidance.", "text_sentiment": "positive", "signal": "BUY_LEANING", "confidence": "CONFIRMED"},
+    {"start": 300, "text": "We are raising our full year guidance given strong momentum.", "text_sentiment": "positive", "signal": "BUY_LEANING", "confidence": "CONFIRMED"}
+  ]
+}
