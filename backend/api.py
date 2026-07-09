@@ -1,21 +1,35 @@
 """
-The actual backend Dodoo's frontend talks to. Two main endpoints:
+The actual backend Dodoo's frontend talks to. Main endpoints:
 
 GET  /calls                  -> list of available demo calls
 GET  /calls/{call_id}        -> full data contract for the Audio analysis page
+POST /calls/upload           -> upload a video, run the full pipeline, get the call back
 POST /chatbot                -> question in, cited answer out (searches ALL calls)
 
 Run with: uvicorn api:app --reload --port 8000
 """
 import os
+import sys
 import json
 import glob
-from fastapi import FastAPI, HTTPException
+import shutil
+import re
+from datetime import datetime, date
+
+from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from insights import build_insights
 from rag_index import MultiCallIndex
+
+# pipeline/ and scripts/ live as siblings of backend/, not on sys.path by default
+_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.append(os.path.join(_ROOT, "pipeline"))
+sys.path.append(os.path.join(_ROOT, "scripts"))
+
+from main import run_pipeline          # pipeline/main.py
+from tag_call import tag_call          # scripts/tag_call.py
 
 app = FastAPI(title="AlphaStream Omni API")
 
@@ -100,6 +114,64 @@ def get_call(call_id: str):
         },
         "segments": segments,
     }
+
+
+RAW_VIDEOS_DIR = "../data/raw_videos"
+
+
+def _slugify_call_id(company: str, call_date: str) -> str:
+    """PLTR-style id fallback, e.g. 'Palantir Technologies' + '2026-05-05' -> PALANTIR_TECHNOLOGIES_2026_05_05"""
+    slug = re.sub(r"[^A-Za-z0-9]+", "_", company).strip("_").upper()
+    return f"{slug}_{call_date.replace('-', '_')}"
+
+
+@app.post("/calls/upload")
+def upload_call(
+    file: UploadFile = File(...),
+    company: str = Form(...),
+    call_date: str = Form(default=None),
+    call_id: str = Form(default=None),
+    whisper_size: str = Form(default="base"),
+):
+    """
+    Full pipeline in one request: save the uploaded video -> extract audio ->
+    transcribe -> prosody -> sentiment -> fuse -> tag -> load into the cache.
+    Runs synchronously, so the request blocks until it's done (fine for a
+    hackathon demo; for real use you'd move this to a background task).
+
+    Form fields (multipart/form-data):
+      file          - the video file (required)
+      company       - e.g. "Palantir Technologies" (required)
+      call_date     - "YYYY-MM-DD" (optional, defaults to today)
+      call_id       - e.g. "PLTR_Q1_2026" (optional, auto-generated if omitted)
+      whisper_size  - tiny/base/small/medium/large-v3 (optional, default "base")
+    """
+    call_date = call_date or date.today().isoformat()
+    call_id = call_id or _slugify_call_id(company, call_date)
+
+    # 1. Save the uploaded video to data/raw_videos/
+    os.makedirs(RAW_VIDEOS_DIR, exist_ok=True)
+    ext = os.path.splitext(file.filename or "")[1] or ".mp4"
+    video_path = os.path.join(RAW_VIDEOS_DIR, f"{call_id}{ext}")
+    with open(video_path, "wb") as f:
+        shutil.copyfileobj(file.file, f)
+
+    # 2. Run the full pipeline: audio extraction -> Whisper -> prosody ->
+    #    FinBERT sentiment -> fusion (+ Gemma reasoning if FIREWORKS_API_KEY set)
+    try:
+        output_json = os.path.join(RAW_VIDEOS_DIR, f"{call_id}_pipeline_results.json")
+        run_pipeline(video_path, output_json=output_json, whisper_size=whisper_size)
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Pipeline failed: {e}")
+
+    # 3. Tag it with metadata and drop it into data/calls/ (same as tag_call.py CLI)
+    tag_call(output_json, call_id, company, call_date, output_dir=CALLS_DIR)
+
+    # 4. Load it into the live cache + search index without restarting the server
+    load_calls()
+
+    # 5. Return the same shape as GET /calls/{call_id} so the frontend can render immediately
+    return get_call(call_id)
 
 
 class ChatbotRequest(BaseModel):
