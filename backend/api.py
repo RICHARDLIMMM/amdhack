@@ -16,12 +16,20 @@ import shutil
 import re
 from datetime import datetime, date
 
+from dotenv import load_dotenv
+load_dotenv()  # actually loads FIREWORKS_API_KEY etc. from a .env file in the
+                # current working directory (or a parent) -- without this call,
+                # python-dotenv being installed does nothing on its own, and
+                # os.environ.get("FIREWORKS_API_KEY") below silently returns
+                # None unless you `export`ed it manually in the shell first.
+
 from fastapi import FastAPI, HTTPException, UploadFile, File, Form
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
 from insights import build_insights
 from rag_index import MultiCallIndex
+from company_graph import build_company_graph
 
 # pipeline/ and scripts/ live as siblings of backend/, not on sys.path by default
 _ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -44,6 +52,46 @@ app.add_middleware(
 CALLS_DIR = "../data/calls"  # shared location, also where pipeline output gets dropped after tagging
 _calls_cache = {}
 _search_index = None
+
+
+def _fallback_reasoning(seg):
+    text = (seg.get("text") or "").strip()
+    signal = seg.get("signal", "HOLD_NEUTRAL")
+    evidence = []
+    if text:
+        evidence.append(text[:180])
+
+    prosody = []
+    if seg.get("pitch_mean_hz") is not None:
+        prosody.append(f"pitch_mean={seg['pitch_mean_hz']} Hz")
+    if seg.get("energy_mean") is not None:
+        prosody.append(f"energy_mean={seg['energy_mean']}")
+    if prosody:
+        evidence.append(", ".join(prosody))
+
+    return {
+        "explanation": (
+            f"{signal} was produced from the segment text"
+            + (" and available prosody features" if prosody else "")
+            + "."
+        ),
+        "evidence_cited": evidence,
+        "confidence": seg.get("confidence", "CANNOT_DETERMINE"),
+    }
+
+
+def _clean_segment_for_response(seg):
+    cleaned = dict(seg)
+    reasoning = cleaned.get("reasoning")
+    if isinstance(reasoning, dict):
+        explanation = str(reasoning.get("explanation", ""))
+        if (
+            "Reasoning call failed" in explanation
+            or "Model not found" in explanation
+            or reasoning.get("confidence") in {"PARSE_ERROR", "CANNOT_DETERMINE"}
+        ):
+            cleaned["reasoning"] = _fallback_reasoning(cleaned)
+    return cleaned
 
 
 def load_calls():
@@ -91,7 +139,7 @@ def get_call(call_id: str):
         raise HTTPException(status_code=404, detail=f"Call '{call_id}' not found")
 
     call = _calls_cache[call_id]
-    segments = call["segments"]
+    segments = [_clean_segment_for_response(seg) for seg in call["segments"]]
     insights = build_insights(segments)
 
     return {
@@ -114,6 +162,25 @@ def get_call(call_id: str):
         },
         "segments": segments,
     }
+
+
+@app.get("/calls/{call_id}/company-graph")
+def get_company_graph(call_id: str):
+    """
+    Detects which company this call is about (or uses the call's tagged
+    `company` field if present) and returns the supplier/customer/
+    competitor/exchange/index/financial graph -- verified SEC EDGAR figures
+    where a real source exists, everything else clearly tagged
+    LLM_ESTIMATE_UNVERIFIED. Powers the company-graph panel in the UI.
+    """
+    if call_id not in _calls_cache:
+        raise HTTPException(status_code=404, detail=f"Call '{call_id}' not found")
+
+    call = _calls_cache[call_id]
+    try:
+        return build_company_graph(call["segments"], tagged_company_name=call.get("company"))
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Company graph lookup failed: {e}")
 
 
 RAW_VIDEOS_DIR = "../data/raw_videos"

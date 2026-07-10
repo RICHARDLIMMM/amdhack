@@ -11,6 +11,7 @@ transformers
 openai
 fastapi
 uvicorn
+python-multipart
 scikit-learn
 pydantic
 yt-dlp

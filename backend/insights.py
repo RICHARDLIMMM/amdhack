@@ -68,15 +68,39 @@ def key_figures(segments):
     guidance-style fields, surface them here. Falls back to empty/null
     rather than guessing if nothing structured was found (same
     don't-invent-it discipline as the rest of the pipeline).
+
+    Requires an actual number (%, $, or "billion"/"million") near the
+    keyword, and excludes job-title false positives like "Chief Revenue
+    Officer" -- a bare keyword match with no figure attached isn't a
+    key figure, it's a name/title that happens to contain the word.
     """
+    import re
+
     figures = {"revenue": None, "operating_margin": None, "guidance_status": None}
 
+    has_number = re.compile(r"\d")
+    job_title = re.compile(r"\b(chief|officer|president|director|vp|vice president)\b", re.I)
+
     for seg in segments:
-        text_low = seg.get("text", "").lower()
-        if figures["revenue"] is None and "revenue" in text_low:
-            figures["revenue"] = seg["text"]
-        if figures["operating_margin"] is None and "margin" in text_low:
-            figures["operating_margin"] = seg["text"]
+        text = seg.get("text", "")
+        text_low = text.lower()
+
+        if (
+            figures["revenue"] is None
+            and "revenue" in text_low
+            and has_number.search(text)
+            and not job_title.search(text)
+        ):
+            figures["revenue"] = text
+
+        if (
+            figures["operating_margin"] is None
+            and "margin" in text_low
+            and has_number.search(text)
+            and not job_title.search(text)
+        ):
+            figures["operating_margin"] = text
+
         if figures["guidance_status"] is None and "guidance" in text_low:
             figures["guidance_status"] = (
                 "withdrawn" if "withdraw" in text_low or "suspend" in text_low else "mentioned"

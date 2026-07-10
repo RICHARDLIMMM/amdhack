@@ -9,7 +9,7 @@ import json
 from openai import OpenAI
 
 FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1"
-MODEL = "accounts/ilyas-dev2021-p92o2y/deployments/hfb7e8n8"  # your specific Gemma 3 12B deployment -- REMEMBER to stop/delete when done testing ($7/hr)
+MODEL = "accounts/fireworks/models/gemma-4-26b-a4b-it"  # stock serverless -- see pipeline/reasoning.py for why not the custom deployment
 
 
 def get_client():

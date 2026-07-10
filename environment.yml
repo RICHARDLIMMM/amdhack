@@ -24,6 +24,7 @@ dependencies:
       - openai               # reasoning.py / reasoning_chat.py (Fireworks uses OpenAI-compatible API)
       - fastapi              # backend/api.py
       - uvicorn               # backend/api.py server
+      - python-multipart      # backend/api.py (required for file/form uploads on /calls/upload)
       - scikit-learn          # backend/rag_index.py (TF-IDF search)
       - pydantic              # backend/api.py request/response models
       - yt-dlp                 # downloading earnings call videos
