@@ -4,9 +4,10 @@ Takes the raw segment-by-segment output from your audio_pipeline
 sentiment trend (smoothed), key figures, flagged moments.
 
 The one piece that needs an LLM call (the one-paragraph summary) is
-kept separate in summary.py, since it needs FIREWORKS_API_KEY -- 
+kept separate in summary.py, since it needs FIREWORKS_API_KEY --
 everything in this file runs offline, pure Python.
 """
+import re
 
 SENTIMENT_TO_SCORE = {"positive": 1.0, "neutral": 0.0, "negative": -1.0}
 
@@ -61,49 +62,80 @@ def flagged_moments(segments, min_confidence=("CONFIRMED", "LIKELY")):
     return flagged
 
 
+# ── Regex patterns for pulling actual numbers out of transcript text ────────
+# Matches "$2.1 billion", "$2.1B", "$450 million", "$2.1bn"
+_MONEY_WITH_SIGN_RE = re.compile(
+    r"\$\s?\d[\d,]*\.?\d*\s?(?:billion|bn|b\b|million|mn|m\b|thousand|k\b)?",
+    re.IGNORECASE,
+)
+# Matches "2.1 billion dollars", "2.1 billion", "450 million" without a $ sign
+_MONEY_NO_SIGN_RE = re.compile(
+    r"\d[\d,]*\.?\d*\s?(?:billion|bn|million|mn|thousand)\s?(?:dollars|usd)?",
+    re.IGNORECASE,
+)
+# Matches "up 39%", "39% year over year", "increased 39%"
+_PCT_CHANGE_RE = re.compile(
+    r"(?:up|down|increased?|decreased?|grew|declined?|rose|fell)\s+(\d+\.?\d*\s?%)"
+    r"|(\d+\.?\d*\s?%)\s*(?:year over year|yoy|y/y)?",
+    re.IGNORECASE,
+)
+# Matches "34.2%" style standalone percentages (for margin)
+_PLAIN_PCT_RE = re.compile(r"\d+\.?\d*\s?%")
+
+
+def _extract_money(text: str) -> str | None:
+    m = _MONEY_WITH_SIGN_RE.search(text)
+    if m:
+        return m.group(0).replace(" ", "")
+    m = _MONEY_NO_SIGN_RE.search(text)
+    if m:
+        return "$" + m.group(0).replace(" ", "")
+    return None
+
+
+def _extract_pct(text: str) -> str | None:
+    m = _PLAIN_PCT_RE.search(text)
+    return m.group(0).replace(" ", "") if m else None
+
+
 def key_figures(segments):
     """
-    Pulls out any structured financial figures already sitting in the
-    segments -- if your fusion/reasoning steps captured revenue/margin/
-    guidance-style fields, surface them here. Falls back to empty/null
-    rather than guessing if nothing structured was found (same
-    don't-invent-it discipline as the rest of the pipeline).
-
-    Requires an actual number (%, $, or "billion"/"million") near the
-    keyword, and excludes job-title false positives like "Chief Revenue
-    Officer" -- a bare keyword match with no figure attached isn't a
-    key figure, it's a name/title that happens to contain the word.
+    Pulls out structured financial figures from the transcript using
+    regex extraction. Looks for a dollar amount near the word "revenue",
+    a percentage near "margin", and withdrawal language near "guidance"
+    -- searching a small window of nearby segments too, since real
+    speech often splits the keyword and the number across sentences
+    ("Revenue came in strong." / "We reported two point one billion.").
+    Falls back to None if nothing parseable was found rather than
+    guessing (same don't-invent-it discipline as the rest of the pipeline).
     """
-    import re
-
     figures = {"revenue": None, "operating_margin": None, "guidance_status": None}
+    window = 2  # look this many segments before/after a keyword hit
 
-    has_number = re.compile(r"\d")
-    job_title = re.compile(r"\b(chief|officer|president|director|vp|vice president)\b", re.I)
+    def nearby_text(i):
+        lo, hi = max(0, i - window), min(len(segments), i + window + 1)
+        return " ".join(segments[j].get("text", "") for j in range(lo, hi))
 
-    for seg in segments:
-        text = seg.get("text", "")
-        text_low = text.lower()
+    for i, seg in enumerate(segments):
+        text_low = seg.get("text", "").lower()
 
-        if (
-            figures["revenue"] is None
-            and "revenue" in text_low
-            and has_number.search(text)
-            and not job_title.search(text)
-        ):
-            figures["revenue"] = text
+        if figures["revenue"] is None and "revenue" in text_low:
+            context = nearby_text(i)
+            amount = _extract_money(context)
+            if amount:
+                pct = _PCT_CHANGE_RE.search(context)
+                pct_str = next((g for g in (pct.group(1), pct.group(2)) if g), None) if pct else None
+                figures["revenue"] = f"{amount} (+{pct_str} YoY)" if pct_str else amount
 
-        if (
-            figures["operating_margin"] is None
-            and "margin" in text_low
-            and has_number.search(text)
-            and not job_title.search(text)
-        ):
-            figures["operating_margin"] = text
+        if figures["operating_margin"] is None and "margin" in text_low:
+            context = nearby_text(i)
+            pct = _extract_pct(context)
+            if pct:
+                figures["operating_margin"] = pct
 
         if figures["guidance_status"] is None and "guidance" in text_low:
             figures["guidance_status"] = (
-                "withdrawn" if "withdraw" in text_low or "suspend" in text_low else "mentioned"
+                "Withdrawn" if any(w in text_low for w in ("withdraw", "suspend", "pull")) else "Mentioned"
             )
 
     return figures
@@ -211,6 +243,38 @@ def _format_duration(segments):
     return f"{minutes}:{seconds:02d}"
 
 
+def offline_summary(segments, max_sentences=3):
+    """
+    Zero-LLM fallback summary, used when FIREWORKS_API_KEY isn't set (or
+    the real summary.py hasn't been wired in yet) so the Call Summary
+    panel is never just a placeholder string. Picks the most informative
+    sentences: prioritizes any SELL_LEANING (risk) segments first, then
+    fills remaining slots with the earliest positive/neutral segments --
+    giving a rough "here's what happened, here's what mattered" blurb
+    without needing a model call.
+    """
+    if not segments:
+        return "No transcript segments available."
+
+    risk_segs = [s for s in segments if s.get("signal") == "SELL_LEANING"]
+    other_segs = [s for s in segments if s.get("signal") != "SELL_LEANING"]
+
+    picked = []
+    picked.extend(risk_segs[:2])
+    for s in other_segs:
+        if len(picked) >= max_sentences:
+            break
+        if s not in picked:
+            picked.append(s)
+
+    # Keep original chronological order for readability
+    picked.sort(key=lambda s: s.get("start", 0))
+
+    sentences = [s.get("text", "").strip() for s in picked if s.get("text")]
+    summary = " ".join(sentences)
+    return summary or "Summary not yet generated."
+
+
 def build_insights(segments):
     """One call to get everything except the LLM-generated summary paragraph."""
     return {
@@ -222,6 +286,7 @@ def build_insights(segments):
         "signal_strength": signal_strength(segments),
         "pipeline_log": pipeline_log(),
         "context_metadata": call_metadata(segments),
+        "offline_summary": offline_summary(segments),
     }
 
 

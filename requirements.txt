@@ -11,9 +11,7 @@ transformers
 openai
 fastapi
 uvicorn
-python-multipart
 scikit-learn
 pydantic
 yt-dlp
 python-dotenv
-requests           # company_graph.py -- SEC EDGAR API calls
