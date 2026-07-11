@@ -8,10 +8,33 @@ cached after that). This needs normal internet access -- won't work in
 a fully locked-down sandbox, but works fine on a normal machine or the
 AMD Developer Cloud VM.
 """
+import os
 import whisper
+import torch
 
 
 _model = None
+
+
+def _pick_device():
+    """
+    Auto-selects the best available device, with an env var escape hatch.
+
+    On the AMD Developer Cloud instance, once the ROCm build of PyTorch is
+    installed (per AMD's setup docs -- NOT the default `pip install torch`,
+    which is CUDA/CPU only), `torch.cuda.is_available()` returns True and
+    device="cuda" transparently runs on the AMD GPU via ROCm/HIP -- PyTorch
+    keeps the CUDA-shaped API for ROCm too, so no separate "amd" branch is
+    needed, just the right torch build installed.
+
+    Set WHISPER_DEVICE=cpu to force CPU (e.g. quick local debugging on a
+    laptop with no/incompatible GPU, like the old Quadro P620 dev box).
+    """
+    forced = os.environ.get("WHISPER_DEVICE")
+    if forced:
+        return forced
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
 
 def get_model(size="base"):
     """
@@ -19,17 +42,16 @@ def get_model(size="base"):
     tiny < base < small < medium < large-v3
 
     Start with "base" for fast iteration while building/testing.
-    Switch to "large-v3" once things work end-to-end and you have
-    GPU time (e.g. on AMD Developer Cloud) -- this is one of the
-    concrete "better than Wajih's version" upgrades we talked about,
-    since bigger models are usually too slow without a real GPU.
+    Switch to "large-v3" once things work end-to-end and you're running
+    on the AMD GPU instance -- this is one of the concrete "better than
+    Wajih's version" upgrades, since bigger models are usually too slow
+    without a real GPU.
     """
     global _model
     if _model is None:
-        # device="cpu" forced explicitly -- avoids crashing on older/incompatible
-        # local GPUs (e.g. Quadro P620). The real GPU-accelerated run happens
-        # on the AMD Developer Cloud VM instead, not on a local dev machine.
-        _model = whisper.load_model(size, device="cpu")
+        device = _pick_device()
+        print(f"[transcribe] Loading Whisper '{size}' on device='{device}'")
+        _model = whisper.load_model(size, device=device)
     return _model
 
 

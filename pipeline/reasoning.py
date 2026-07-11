@@ -14,10 +14,16 @@ an environment variable: FIREWORKS_API_KEY
 """
 import os
 import json
+import time
 from openai import OpenAI  # Fireworks exposes an OpenAI-compatible API
 
 FIREWORKS_BASE_URL = "https://api.fireworks.ai/inference/v1"
-MODEL = "accounts/ilyas-dev2021-p92o2y/deployments/hfb7e8n8"  # your specific Gemma 3 12B deployment -- REMEMBER to stop/delete when done testing ($7/hr)
+DEFAULT_MODEL = "accounts/fireworks/models/gemma2-9b-it"
+MODEL_CANDIDATES = [
+    os.environ.get("FIREWORKS_MODEL"),
+    DEFAULT_MODEL,
+    "accounts/fireworks/models/llama-v3p1-8b-instruct",
+]
 
 
 def get_client():
@@ -28,6 +34,46 @@ def get_client():
             "(get it from your AMD AI Developer Program Fireworks credits)."
         )
     return OpenAI(api_key=api_key, base_url=FIREWORKS_BASE_URL)
+
+
+def _models_to_try():
+    seen = set()
+    models = []
+    for model in MODEL_CANDIDATES:
+        if model and model not in seen:
+            seen.add(model)
+            models.append(model)
+    return models
+
+
+def fallback_reasoning(fused_segment, confidence=None):
+    """Deterministic explanation used when the LLM is unavailable."""
+    text = fused_segment.get("text", "").strip()
+    signal = fused_segment.get("signal", "HOLD_NEUTRAL")
+    confidence = confidence or fused_segment.get("confidence", "CANNOT_DETERMINE")
+    evidence = []
+    if text:
+        evidence.append(text[:180])
+
+    pitch = fused_segment.get("pitch_mean_hz")
+    energy = fused_segment.get("energy_mean")
+    prosody_bits = []
+    if pitch is not None:
+        prosody_bits.append(f"pitch_mean={pitch} Hz")
+    if energy is not None:
+        prosody_bits.append(f"energy_mean={energy}")
+    if prosody_bits:
+        evidence.append(", ".join(prosody_bits))
+
+    return {
+        "explanation": (
+            f"{signal} was produced from the segment text"
+            + (" and available prosody features" if prosody_bits else "")
+            + ". The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence."
+        ),
+        "evidence_cited": evidence,
+        "confidence": confidence,
+    }
 
 
 REASONING_PROMPT = """You are a financial analyst assistant. You are given:
@@ -77,12 +123,29 @@ def generate_reasoning(fused_segment):
         discordant_flag=fused_segment.get("discordant_tone_flag"),
     )
 
-    response = client.chat.completions.create(
-        model=MODEL,
-        messages=[{"role": "user", "content": prompt}],
-        temperature=0.1,  # low temperature -- we want consistent, literal reporting, not creative writing
-        max_tokens=300,
-    )
+    # Retry transient errors, then try fallback model ids. Fireworks model
+    # slugs can change or be unavailable for an account; don't let that poison
+    # every segment's JSON with provider error text.
+    last_error = None
+    for model in _models_to_try():
+        for attempt in range(3):
+            try:
+                response = client.chat.completions.create(
+                    model=model,
+                    messages=[{"role": "user", "content": prompt}],
+                    temperature=0.1,  # low temperature -- we want consistent, literal reporting, not creative writing
+                    max_tokens=300,
+                )
+                last_error = None
+                break
+            except Exception as e:
+                last_error = e
+                if attempt < 2:
+                    time.sleep(2 * (attempt + 1))  # 2s, then 4s
+        if last_error is None:
+            break
+    else:
+        return fallback_reasoning(fused_segment)
 
     raw = response.choices[0].message.content.strip()
 
@@ -97,9 +160,7 @@ def generate_reasoning(fused_segment):
     try:
         return json.loads(raw)
     except json.JSONDecodeError:
-        # If the model didn't return clean JSON, surface the raw text
-        # rather than silently failing -- easier to debug during the hackathon
-        return {"explanation": raw, "evidence_cited": [], "confidence": "PARSE_ERROR", "_raw": raw}
+        return fallback_reasoning(fused_segment, confidence="PARSE_ERROR")
 
 
 if __name__ == "__main__":

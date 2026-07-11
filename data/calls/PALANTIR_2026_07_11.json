@@ -1,0 +1,952 @@
+{
+  "call_id": "PALANTIR_2026_07_11",
+  "company": "palantir",
+  "call_date": "2026-07-11",
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 10.76,
+      "text": "Good afternoon. I'm Anna Sauer from Palantir's Finance Team and I'd like to welcome you to our first quarter",
+      "pitch_mean_hz": 177.1,
+      "pitch_std_hz": 35.3,
+      "energy_mean": 0.0396,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Good afternoon. I'm Anna Sauer from Palantir's Finance Team and I'd like to welcome you to our first quarter",
+          "pitch_mean=177.1 Hz, energy_mean=0.0396"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 10.76,
+      "end": 16.24,
+      "text": "2026 earnings call. We'll be discussing the results announced in our press release issued after the market",
+      "pitch_mean_hz": 178.1,
+      "pitch_std_hz": 47.6,
+      "energy_mean": 0.0701,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "2026 earnings call. We'll be discussing the results announced in our press release issued after the market",
+          "pitch_mean=178.1 Hz, energy_mean=0.0701"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 16.24,
+      "end": 21.68,
+      "text": "close and posted on our Invest Relations website. During the call, we will make statements regarding our",
+      "pitch_mean_hz": 162.2,
+      "pitch_std_hz": 52.5,
+      "energy_mean": 0.0673,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "close and posted on our Invest Relations website. During the call, we will make statements regarding our",
+          "pitch_mean=162.2 Hz, energy_mean=0.0673"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 21.68,
+      "end": 26.32,
+      "text": "business that may be considered forward-looking within applicable securities laws, including statements",
+      "pitch_mean_hz": 176.2,
+      "pitch_std_hz": 35.4,
+      "energy_mean": 0.0736,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "business that may be considered forward-looking within applicable securities laws, including statements",
+          "pitch_mean=176.2 Hz, energy_mean=0.0736"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 26.32,
+      "end": 31.84,
+      "text": "regarding our second quarter and fiscal 2026 results, management's expectations for our future financial and",
+      "pitch_mean_hz": 180.7,
+      "pitch_std_hz": 39.9,
+      "energy_mean": 0.0737,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "regarding our second quarter and fiscal 2026 results, management's expectations for our future financial and",
+          "pitch_mean=180.7 Hz, energy_mean=0.0737"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 31.84,
+      "end": 37.44,
+      "text": "operational performance, and other statements regarding our plans, prospects, and expectations. These",
+      "pitch_mean_hz": 168.7,
+      "pitch_std_hz": 50.9,
+      "energy_mean": 0.0606,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "operational performance, and other statements regarding our plans, prospects, and expectations. These",
+          "pitch_mean=168.7 Hz, energy_mean=0.0606"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 37.44,
+      "end": 41.92,
+      "text": "statements are not promises or guarantees and are subject to risks and uncertainties, which would",
+      "pitch_mean_hz": 197.0,
+      "pitch_std_hz": 28.5,
+      "energy_mean": 0.0736,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "statements are not promises or guarantees and are subject to risks and uncertainties, which would",
+          "pitch_mean=197.0 Hz, energy_mean=0.0736"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 41.92,
+      "end": 46.88,
+      "text": "cause them to differ materially from actual results. Information concerning those risks is available",
+      "pitch_mean_hz": 185.0,
+      "pitch_std_hz": 47.2,
+      "energy_mean": 0.0727,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "cause them to differ materially from actual results. Information concerning those risks is available",
+          "pitch_mean=185.0 Hz, energy_mean=0.0727"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 46.88,
+      "end": 51.44,
+      "text": "in our earnings press release distributed after the market closed today and in our SEC filings.",
+      "pitch_mean_hz": 188.4,
+      "pitch_std_hz": 19.2,
+      "energy_mean": 0.0709,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "in our earnings press release distributed after the market closed today and in our SEC filings.",
+          "pitch_mean=188.4 Hz, energy_mean=0.0709"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 52.24,
+      "end": 56.24,
+      "text": "We undertake no obligation to update forward-looking statements except as required by law.",
+      "pitch_mean_hz": 194.9,
+      "pitch_std_hz": 22.6,
+      "energy_mean": 0.0794,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "We undertake no obligation to update forward-looking statements except as required by law.",
+          "pitch_mean=194.9 Hz, energy_mean=0.0794"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 57.28,
+      "end": 61.68,
+      "text": "Further, during the course of today's call, we will refer to certain adjusted financial measures.",
+      "pitch_mean_hz": 202.2,
+      "pitch_std_hz": 24.8,
+      "energy_mean": 0.0719,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Further, during the course of today's call, we will refer to certain adjusted financial measures.",
+          "pitch_mean=202.2 Hz, energy_mean=0.0719"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 61.68,
+      "end": 66.56,
+      "text": "These non-gap financial measures should be considered in addition to not as a substitute for or an",
+      "pitch_mean_hz": 197.7,
+      "pitch_std_hz": 24.3,
+      "energy_mean": 0.0802,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "These non-gap financial measures should be considered in addition to not as a substitute for or an",
+          "pitch_mean=197.7 Hz, energy_mean=0.0802"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 66.56,
+      "end": 71.52,
+      "text": "isolation from Gap Measures. Additional information about these non-gap measures, including",
+      "pitch_mean_hz": 176.7,
+      "pitch_std_hz": 58.4,
+      "energy_mean": 0.0633,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "isolation from Gap Measures. Additional information about these non-gap measures, including",
+          "pitch_mean=176.7 Hz, energy_mean=0.0633"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 71.52,
+      "end": 76.16,
+      "text": "reconciliation of non-gap to comparable Gap Measures, is included in our press release and investor",
+      "pitch_mean_hz": 190.4,
+      "pitch_std_hz": 24.3,
+      "energy_mean": 0.0784,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "reconciliation of non-gap to comparable Gap Measures, is included in our press release and investor",
+          "pitch_mean=190.4 Hz, energy_mean=0.0784"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 76.16,
+      "end": 81.2,
+      "text": "presentation provided today. Our press release investor presentation and other earnings materials",
+      "pitch_mean_hz": 182.4,
+      "pitch_std_hz": 47.6,
+      "energy_mean": 0.0719,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "presentation provided today. Our press release investor presentation and other earnings materials",
+          "pitch_mean=182.4 Hz, energy_mean=0.0719"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 81.2,
+      "end": 85.12,
+      "text": "are available on our investor relations website and investors.palent here.com.",
+      "pitch_mean_hz": 184.4,
+      "pitch_std_hz": 21.6,
+      "energy_mean": 0.0752,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "are available on our investor relations website and investors.palent here.com.",
+          "pitch_mean=184.4 Hz, energy_mean=0.0752"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 86.32,
+      "end": 90.32,
+      "text": "Over the course of the call, we will refer to various growth rates when discussing our business.",
+      "pitch_mean_hz": 190.2,
+      "pitch_std_hz": 41.8,
+      "energy_mean": 0.0741,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Over the course of the call, we will refer to various growth rates when discussing our business.",
+          "pitch_mean=190.2 Hz, energy_mean=0.0741"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 90.32,
+      "end": 93.36,
+      "text": "These rates reflect dear of your comparisons and less otherwise stated.",
+      "pitch_mean_hz": 192.9,
+      "pitch_std_hz": 25.2,
+      "energy_mean": 0.0747,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "These rates reflect dear of your comparisons and less otherwise stated.",
+          "pitch_mean=192.9 Hz, energy_mean=0.0747"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 94.56,
+      "end": 98.16,
+      "text": "Joining me on today's call are Alex Carp, Chief Executive Officer,",
+      "pitch_mean_hz": 198.9,
+      "pitch_std_hz": 34.1,
+      "energy_mean": 0.0718,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Joining me on today's call are Alex Carp, Chief Executive Officer,",
+          "pitch_mean=198.9 Hz, energy_mean=0.0718"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 98.16,
+      "end": 103.36,
+      "text": "Shamsankar, Chief Technology Officer, Dave Glazer, Chief Financial Officer, and Ryan Taylor,",
+      "pitch_mean_hz": 185.1,
+      "pitch_std_hz": 44.2,
+      "energy_mean": 0.0714,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Shamsankar, Chief Technology Officer, Dave Glazer, Chief Financial Officer, and Ryan Taylor,",
+          "pitch_mean=185.1 Hz, energy_mean=0.0714"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 103.36,
+      "end": 107.92,
+      "text": "Chief Revenue Officer, and Chief Legal Officer. I'll now turn it over to Ryan to start the call.",
+      "pitch_mean_hz": 165.7,
+      "pitch_std_hz": 59.0,
+      "energy_mean": 0.0677,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "UNCERTAIN",
+      "discordant_tone_flag": true,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Chief Revenue Officer, and Chief Legal Officer. I'll now turn it over to Ryan to start the call.",
+          "pitch_mean=165.7 Hz, energy_mean=0.0677"
+        ],
+        "confidence": "UNCERTAIN"
+      }
+    },
+    {
+      "start": 108.88,
+      "end": 113.44,
+      "text": "The last three months have been some of the most exciting in the history of Poundtier,",
+      "pitch_mean_hz": 98.9,
+      "pitch_std_hz": 26.4,
+      "energy_mean": 0.0665,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "The last three months have been some of the most exciting in the history of Poundtier,",
+          "pitch_mean=98.9 Hz, energy_mean=0.0665"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 113.44,
+      "end": 118.16,
+      "text": "as we've watched the whole world begin to see the incredible promise of operational AI,",
+      "pitch_mean_hz": 104.1,
+      "pitch_std_hz": 13.9,
+      "energy_mean": 0.0717,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "as we've watched the whole world begin to see the incredible promise of operational AI,",
+          "pitch_mean=104.1 Hz, energy_mean=0.0717"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 118.16,
+      "end": 123.04,
+      "text": "as well as the risks and perils of being beholden to models alone.",
+      "pitch_mean_hz": 86.7,
+      "pitch_std_hz": 13.9,
+      "energy_mean": 0.0693,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "as well as the risks and perils of being beholden to models alone.",
+          "pitch_mean=86.7 Hz, energy_mean=0.0693"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 123.84,
+      "end": 129.76,
+      "text": "We achieved 85% year-over-year revenue growth, our highest overall revenue growth rate as a public",
+      "pitch_mean_hz": 103.8,
+      "pitch_std_hz": 24.5,
+      "energy_mean": 0.076,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "We achieved 85% year-over-year revenue growth, our highest overall revenue growth rate as a public",
+          "pitch_mean=103.8 Hz, energy_mean=0.076"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 129.76,
+      "end": 137.68,
+      "text": "company, and 16% sequential growth. Our US business, now 79% of total revenue, surpassed",
+      "pitch_mean_hz": 95.0,
+      "pitch_std_hz": 23.7,
+      "energy_mean": 0.0615,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "company, and 16% sequential growth. Our US business, now 79% of total revenue, surpassed",
+          "pitch_mean=95.0 Hz, energy_mean=0.0615"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 137.68,
+      "end": 144.8,
+      "text": "100% year-over-year growth for the first time since our DPO, growing 104% year-over-year and 19%",
+      "pitch_mean_hz": 103.2,
+      "pitch_std_hz": 22.6,
+      "energy_mean": 0.0759,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "100% year-over-year growth for the first time since our DPO, growing 104% year-over-year and 19%",
+          "pitch_mean=103.2 Hz, energy_mean=0.0759"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 144.8,
+      "end": 153.68,
+      "text": "sequentially. Our rule of 40 score climbed to 145, up from 127 last quarter, on absolute AIP",
+      "pitch_mean_hz": 94.6,
+      "pitch_std_hz": 17.0,
+      "energy_mean": 0.0699,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "sequentially. Our rule of 40 score climbed to 145, up from 127 last quarter, on absolute AIP",
+          "pitch_mean=94.6 Hz, energy_mean=0.0699"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 153.68,
+      "end": 160.8,
+      "text": "dominance. AIP is the only platform that establishes a true AI-no-slop zone, a necessary",
+      "pitch_mean_hz": 96.7,
+      "pitch_std_hz": 17.5,
+      "energy_mean": 0.0641,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "dominance. AIP is the only platform that establishes a true AI-no-slop zone, a necessary",
+          "pitch_mean=96.7 Hz, energy_mean=0.0641"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 160.8,
+      "end": 167.28,
+      "text": "requisite to converting potential AI leverage into compounding real-world value without risking",
+      "pitch_mean_hz": 89.0,
+      "pitch_std_hz": 13.7,
+      "energy_mean": 0.0697,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "requisite to converting potential AI leverage into compounding real-world value without risking",
+          "pitch_mean=89.0 Hz, energy_mean=0.0697"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 167.28,
+      "end": 173.04,
+      "text": "enterprise disaster. As the AIG CEO noted in their recent earnings call,",
+      "pitch_mean_hz": 92.5,
+      "pitch_std_hz": 17.1,
+      "energy_mean": 0.0664,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "enterprise disaster. As the AIG CEO noted in their recent earnings call,",
+          "pitch_mean=92.5 Hz, energy_mean=0.0664"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 173.68,
+      "end": 179.52,
+      "text": "they are deploying AIP to implement a multi-agentic underwriting and claims solution,",
+      "pitch_mean_hz": 95.1,
+      "pitch_std_hz": 15.1,
+      "energy_mean": 0.0721,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "they are deploying AIP to implement a multi-agentic underwriting and claims solution,",
+          "pitch_mean=95.1 Hz, energy_mean=0.0721"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 179.52,
+      "end": 185.76,
+      "text": "comprised of purpose-built agents in gesting submissions, evaluating risk, benchmarking pricing,",
+      "pitch_mean_hz": 102.8,
+      "pitch_std_hz": 19.6,
+      "energy_mean": 0.0751,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "comprised of purpose-built agents in gesting submissions, evaluating risk, benchmarking pricing,",
+          "pitch_mean=102.8 Hz, energy_mean=0.0751"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 185.76,
+      "end": 192.72,
+      "text": "and detecting fraud, all coordinated through the ontology. When you want AI to work in production,",
+      "pitch_mean_hz": 91.3,
+      "pitch_std_hz": 18.8,
+      "energy_mean": 0.0641,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "and detecting fraud, all coordinated through the ontology. When you want AI to work in production,",
+          "pitch_mean=91.3 Hz, energy_mean=0.0641"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 192.8,
+      "end": 198.64,
+      "text": "in a real enterprise, at real scale, where there is no room for slop, there is only one platform.",
+      "pitch_mean_hz": 89.6,
+      "pitch_std_hz": 18.4,
+      "energy_mean": 0.0675,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "in a real enterprise, at real scale, where there is no room for slop, there is only one platform.",
+          "pitch_mean=89.6 Hz, energy_mean=0.0675"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 199.2,
+      "end": 206.96,
+      "text": "AIP. It is not just the playbook of cutting costs and streamlining processes. AIP is the battle-tested",
+      "pitch_mean_hz": 91.2,
+      "pitch_std_hz": 17.3,
+      "energy_mean": 0.0617,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "AIP. It is not just the playbook of cutting costs and streamlining processes. AIP is the battle-tested",
+          "pitch_mean=91.2 Hz, energy_mean=0.0617"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 206.96,
+      "end": 212.24,
+      "text": "platform that allows the wholesale redefinition of how companies compete within their industries.",
+      "pitch_mean_hz": 91.7,
+      "pitch_std_hz": 16.0,
+      "energy_mean": 0.0713,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "platform that allows the wholesale redefinition of how companies compete within their industries.",
+          "pitch_mean=91.7 Hz, energy_mean=0.0713"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 212.96,
+      "end": 217.84,
+      "text": "The depth of our customer commitments reflects that ambition. Referencing our work with",
+      "pitch_mean_hz": 97.7,
+      "pitch_std_hz": 24.5,
+      "energy_mean": 0.0635,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "The depth of our customer commitments reflects that ambition. Referencing our work with",
+          "pitch_mean=97.7 Hz, energy_mean=0.0635"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 217.84,
+      "end": 223.52,
+      "text": "Motor and Freedom Mortgage, where we are revamping the end-to-end mortgage process with AIP,",
+      "pitch_mean_hz": 94.1,
+      "pitch_std_hz": 14.1,
+      "energy_mean": 0.0762,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Motor and Freedom Mortgage, where we are revamping the end-to-end mortgage process with AIP,",
+          "pitch_mean=94.1 Hz, energy_mean=0.0762"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 223.52,
+      "end": 230.24,
+      "text": "the Motor Chairman stated, quote, this strategic partnership will reshape the future of our industry.",
+      "pitch_mean_hz": 96.4,
+      "pitch_std_hz": 23.1,
+      "energy_mean": 0.0633,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "the Motor Chairman stated, quote, this strategic partnership will reshape the future of our industry.",
+          "pitch_mean=96.4 Hz, energy_mean=0.0633"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 230.24,
+      "end": 234.16,
+      "text": "Together, we're building technology that can help improve affordability,",
+      "pitch_mean_hz": 103.0,
+      "pitch_std_hz": 16.1,
+      "energy_mean": 0.0767,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Together, we're building technology that can help improve affordability,",
+          "pitch_mean=103.0 Hz, energy_mean=0.0767"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 234.16,
+      "end": 239.04,
+      "text": "lower borrowing costs, and expand access to home ownership for millions of Americans.",
+      "pitch_mean_hz": 98.3,
+      "pitch_std_hz": 17.1,
+      "energy_mean": 0.0707,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "lower borrowing costs, and expand access to home ownership for millions of Americans.",
+          "pitch_mean=98.3 Hz, energy_mean=0.0707"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 239.92,
+      "end": 245.6,
+      "text": "Our US commercial business grew 133% year-over-year and 18% sequentially,",
+      "pitch_mean_hz": 102.5,
+      "pitch_std_hz": 24.9,
+      "energy_mean": 0.0746,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "Our US commercial business grew 133% year-over-year and 18% sequentially,",
+          "pitch_mean=102.5 Hz, energy_mean=0.0746"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 245.6,
+      "end": 251.6,
+      "text": "with expansions at existing customers leading the charge, a testament to the compounding real value",
+      "pitch_mean_hz": 93.8,
+      "pitch_std_hz": 15.2,
+      "energy_mean": 0.0701,
+      "signal": "BUY_LEANING",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "positive",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "BUY_LEANING was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "with expansions at existing customers leading the charge, a testament to the compounding real value",
+          "pitch_mean=93.8 Hz, energy_mean=0.0701"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    },
+    {
+      "start": 251.6,
+      "end": 256.16,
+      "text": "created for our customers. For example, on the back of the 20-",
+      "pitch_mean_hz": 95.6,
+      "pitch_std_hz": 22.7,
+      "energy_mean": 0.054,
+      "signal": "HOLD_NEUTRAL",
+      "confidence": "CONFIRMED",
+      "discordant_tone_flag": false,
+      "text_sentiment": "neutral",
+      "prosody_available": true,
+      "reasoning": {
+        "explanation": "HOLD_NEUTRAL was produced from the segment text and available prosody features. The LLM reasoning service was unavailable, so this explanation is generated locally from the pipeline evidence.",
+        "evidence_cited": [
+          "created for our customers. For example, on the back of the 20-",
+          "pitch_mean=95.6 Hz, energy_mean=0.054"
+        ],
+        "confidence": "CONFIRMED"
+      }
+    }
+  ]
+}

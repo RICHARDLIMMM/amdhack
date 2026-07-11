@@ -13,6 +13,9 @@ import sys
 import json
 import os
 
+from dotenv import load_dotenv
+load_dotenv()  # see backend/api.py for why this call is required
+
 from audio_extractor import extract_audio
 from transcribe import transcribe_with_timestamps
 from prosody import extract_prosody_for_transcript

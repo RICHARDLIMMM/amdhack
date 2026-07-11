@@ -7,9 +7,25 @@ in everyday English but is often bad news in an earnings context).
 NOTE: like transcribe.py, this downloads a model on first use from
 huggingface.co -- needs normal internet access.
 """
+import os
+import torch
 from transformers import pipeline
 
 _sentiment_pipeline = None
+
+
+def _pick_device_index():
+    """
+    transformers' pipeline() defaults to CPU (device=-1) unless told
+    otherwise. On the AMD Developer Cloud instance with ROCm PyTorch
+    installed, torch.cuda.is_available() is True and device=0 routes
+    this onto the AMD GPU the same way it would for an NVIDIA GPU.
+    Set SENTIMENT_DEVICE=cpu to force CPU.
+    """
+    if os.environ.get("SENTIMENT_DEVICE") == "cpu":
+        return -1
+    return 0 if torch.cuda.is_available() else -1
+
 
 def get_pipeline():
     global _sentiment_pipeline
@@ -18,6 +34,7 @@ def get_pipeline():
             "text-classification",
             model="ProsusAI/finbert",
             top_k=None,  # replaces deprecated return_all_scores=True
+            device=_pick_device_index(),
         )
     return _sentiment_pipeline
 
